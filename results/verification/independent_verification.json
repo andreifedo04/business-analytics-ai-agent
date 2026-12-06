@@ -1,0 +1,465 @@
+{
+  "ftr_mismatches": [],
+  "t_goals": {
+    "n": 380,
+    "mean": 0.3026315789473684,
+    "sd": 1.6196333084625685,
+    "se": 0.0830854356399326,
+    "t": 3.642414300610796,
+    "df": 379,
+    "p_two": 0.000307671081133755,
+    "p_one": 0.0001538355405668775,
+    "ci_t": [
+      0.1392654250378996,
+      0.4659977328568372
+    ],
+    "ci_normal": [
+      0.1397841250931005,
+      0.4654790328016363
+    ],
+    "cohens_d": 0.18685191108760318
+  },
+  "t_sot": {
+    "n": 380,
+    "mean": 0.631578947368421,
+    "sd": 3.2940423765409332,
+    "se": 0.16898080845910657,
+    "t": 3.7375779718870468,
+    "df": 379,
+    "p_two": 0.00021443568156272812,
+    "p_one": 0.00010721784078136406,
+    "ci_t": [
+      0.29932162031880544,
+      0.9638362744180367
+    ],
+    "ci_normal": [
+      0.30037656278857217,
+      0.9627813319482699
+    ],
+    "cohens_d": 0.19173370441932222
+  },
+  "wilcoxon_goals": {
+    "n_nonzero": 276,
+    "n_zero": 104,
+    "t_plus": 24051.0,
+    "t_minus": 14175.0,
+    "statistic_two_sided": 14175.0,
+    "z": -3.799373765005677,
+    "p_two_normal_approx": 0.00014506217800748337
+  },
+  "wilcoxon_sot": {
+    "n_nonzero": 337,
+    "n_zero": 43,
+    "t_plus": 35183.0,
+    "t_minus": 21770.0,
+    "statistic_two_sided": 21770.0,
+    "z": -3.7646143870794644,
+    "p_two_normal_approx": 0.000166806297011137
+  },
+  "binomial": {
+    "decided_n": 276,
+    "home_wins": 162,
+    "p_two": 0.004580967118805765,
+    "p_one": 0.002290483559402867,
+    "cp95": [
+      0.5263806090390724,
+      0.6456445523750642
+    ]
+  },
+  "team_level": {
+    "n_teams": 20,
+    "mean_home_ppg": 1.5526315789473686,
+    "mean_away_ppg": 1.1736842105263157,
+    "t": 4.08724394838659,
+    "p_two": 0.0006277680723688219,
+    "teams_positive": 15,
+    "teams_negative": 4
+  },
+  "poisson": {
+    "mu_home": 1.5263157894736843,
+    "mu_away": 1.2236842105263157,
+    "irr": 1.2473118279569895,
+    "se_uncorrected": 0.059803727767883744,
+    "se_corrected": 0.06139778989683402,
+    "correction_factor": 1.0540202749618108,
+    "p_uncorrected": 0.00021965646842217332,
+    "p_corrected": 0.0003190422975672437
+  },
+  "market": {
+    "implied_H_D_A": [
+      0.436845751882331,
+      0.2453690928625384,
+      0.3177851552551308
+    ],
+    "p_two": 0.7174112001236502
+  },
+  "sensitivity": {
+    "n": 375,
+    "mean": 0.296,
+    "t": 3.6988792972634026,
+    "p_two": 0.0002490224547299098,
+    "ci_normal": [
+      0.13915249204556945,
+      0.4528475079544305
+    ]
+  },
+  "checks": [
+    {
+      "check": "outcome counts H/D/A",
+      "recomputed": {
+        "H": 162,
+        "D": 104,
+        "A": 114
+      },
+      "stored": {
+        "H": 162,
+        "D": 104,
+        "A": 114
+      },
+      "agree": true,
+      "note": "results/outcome_counts.csv"
+    },
+    {
+      "check": "mean home goals",
+      "recomputed": 1.526316,
+      "stored": 1.5263,
+      "agree": true,
+      "note": "results/goals_summary.csv"
+    },
+    {
+      "check": "mean away goals",
+      "recomputed": 1.223684,
+      "stored": 1.2237,
+      "agree": true,
+      "note": "results/goals_summary.csv"
+    },
+    {
+      "check": "mean goal difference",
+      "recomputed": 0.302632,
+      "stored": 0.3026,
+      "agree": true,
+      "note": "results/goals_summary.csv"
+    },
+    {
+      "check": "mean home SOT",
+      "recomputed": 4.502632,
+      "stored": 4.5026,
+      "agree": true,
+      "note": "results/sots_summary.csv"
+    },
+    {
+      "check": "mean away SOT",
+      "recomputed": 3.871053,
+      "stored": 3.8711,
+      "agree": true,
+      "note": "results/sots_summary.csv"
+    },
+    {
+      "check": "mean SOT difference",
+      "recomputed": 0.631579,
+      "stored": 0.6316,
+      "agree": true,
+      "note": "results/sots_summary.csv"
+    },
+    {
+      "check": "FTR consistent with sign(FTHG-FTAG), all rows",
+      "recomputed": 0,
+      "stored": 0,
+      "agree": true,
+      "note": "internal consistency check"
+    },
+    {
+      "check": "t statistic (goals, one-sample on GD)",
+      "recomputed": 3.6424,
+      "stored": 3.6424,
+      "agree": true,
+      "note": "independent of scipy"
+    },
+    {
+      "check": "two-sided p (goals)",
+      "recomputed": 0.000308,
+      "stored": 0.000308,
+      "agree": true,
+      "note": "t df=379 tail via incomplete beta"
+    },
+    {
+      "check": "one-sided p (goals)",
+      "recomputed": 0.000154,
+      "stored": 0.000154,
+      "agree": true,
+      "note": "half the two-sided p"
+    },
+    {
+      "check": "95% CI goals (normal approx)",
+      "recomputed": [
+        0.1398,
+        0.4655
+      ],
+      "stored": [
+        0.1398,
+        0.4655
+      ],
+      "agree": true,
+      "note": "mean +/- 1.96*SE"
+    },
+    {
+      "check": "95% CI goals (t-based)",
+      "recomputed": [
+        0.1393,
+        0.466
+      ],
+      "stored": [
+        0.1393,
+        0.466
+      ],
+      "agree": true,
+      "note": "autonomous run's convention"
+    },
+    {
+      "check": "Cohen's d (goals)",
+      "recomputed": 0.1869,
+      "stored": 0.1869,
+      "agree": true,
+      "note": "mean/sd of paired differences"
+    },
+    {
+      "check": "t statistic (SOT)",
+      "recomputed": 3.7376,
+      "stored": 3.7376,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "two-sided p (SOT)",
+      "recomputed": 0.000214,
+      "stored": 0.000214,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "Cohen's d (SOT)",
+      "recomputed": 0.1917,
+      "stored": 0.1917,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "Wilcoxon n_zero (goals)",
+      "recomputed": 104,
+      "stored": 104,
+      "agree": true,
+      "note": "draws dropped by default zero handling"
+    },
+    {
+      "check": "Wilcoxon T+ (goals)",
+      "recomputed": 24051.0,
+      "stored": 24051,
+      "agree": true,
+      "note": "one-sided 'greater' statistic"
+    },
+    {
+      "check": "Wilcoxon T- (goals) = two-sided statistic",
+      "recomputed": 14175.0,
+      "stored": 14175,
+      "agree": true,
+      "note": "min(T+,T-)"
+    },
+    {
+      "check": "Wilcoxon two-sided p (goals, normal approx)",
+      "recomputed": 0.000145,
+      "stored": 0.000145,
+      "agree": true,
+      "note": "hand-coded normal approx with tie + continuity correction"
+    },
+    {
+      "check": "Wilcoxon n_zero (SOT)",
+      "recomputed": 43,
+      "stored": 43,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "Wilcoxon T+ (SOT)",
+      "recomputed": 35183.0,
+      "stored": 35183,
+      "agree": true,
+      "note": "one-sided statistic"
+    },
+    {
+      "check": "Wilcoxon two-sided p (SOT, normal approx)",
+      "recomputed": 0.000167,
+      "stored": 0.000167,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "decided matches",
+      "recomputed": 276,
+      "stored": 276,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "home wins among decided",
+      "recomputed": 162,
+      "stored": 162,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "exact binomial two-sided p",
+      "recomputed": 0.004581,
+      "stored": 0.004581,
+      "agree": true,
+      "note": "sum of pmf over outcomes <= observed"
+    },
+    {
+      "check": "exact binomial one-sided p",
+      "recomputed": 0.00229,
+      "stored": 0.00229,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "Clopper-Pearson 95% CI",
+      "recomputed": [
+        0.5264,
+        0.6456
+      ],
+      "stored": [
+        0.5264,
+        0.6456
+      ],
+      "agree": true,
+      "note": "bisection on the exact binomial tail, no scipy"
+    },
+    {
+      "check": "teams found",
+      "recomputed": 20,
+      "stored": 20,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "mean home PPG",
+      "recomputed": 1.5526,
+      "stored": 1.5526,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "mean away PPG",
+      "recomputed": 1.1737,
+      "stored": 1.1737,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "team-level paired t (n=20)",
+      "recomputed": 4.087,
+      "stored": 4.087,
+      "agree": true,
+      "note": "clubs as units"
+    },
+    {
+      "check": "team-level paired t p",
+      "recomputed": 0.000628,
+      "stored": 0.000628,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "clubs home PPG > away PPG",
+      "recomputed": 15,
+      "stored": 15,
+      "agree": true,
+      "note": "4 reversed, 1 level"
+    },
+    {
+      "check": "clubs away PPG > home PPG",
+      "recomputed": 4,
+      "stored": 4,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "Poisson IRR (home vs away)",
+      "recomputed": 1.2473,
+      "stored": 1.2473,
+      "agree": true,
+      "note": "unadjusted Poisson: exp(coef) = ratio of means"
+    },
+    {
+      "check": "cluster count for Poisson GLM",
+      "recomputed": 20,
+      "stored": 20,
+      "agree": true,
+      "note": "clubs"
+    },
+    {
+      "check": "Poisson cluster SE (no small-sample correction)",
+      "recomputed": 0.0598,
+      "stored": 0.0614,
+      "agree": false,
+      "note": "hand-coded sandwich"
+    },
+    {
+      "check": "Poisson cluster SE (statsmodels-style correction)",
+      "recomputed": 0.0614,
+      "stored": 0.0614,
+      "agree": true,
+      "note": "G/(G-1)*(N-1)/(N-k) = 1.0540"
+    },
+    {
+      "check": "Poisson p (no correction)",
+      "recomputed": 0.00022,
+      "stored": 0.000319,
+      "agree": false,
+      "note": ""
+    },
+    {
+      "check": "Poisson p (with correction)",
+      "recomputed": 0.000319,
+      "stored": 0.000319,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "market implied home share",
+      "recomputed": 0.4368,
+      "stored": 0.4368,
+      "agree": true,
+      "note": "proportional de-vig of AvgH/D/A"
+    },
+    {
+      "check": "observed vs market binomial p",
+      "recomputed": 0.7174,
+      "stored": 0.7174,
+      "agree": true,
+      "note": "opening odds, 380 matches"
+    },
+    {
+      "check": "sensitivity mean GD",
+      "recomputed": 0.296,
+      "stored": 0.296,
+      "agree": true,
+      "note": "5 largest |GD| dropped"
+    },
+    {
+      "check": "sensitivity t",
+      "recomputed": 3.6989,
+      "stored": 3.6989,
+      "agree": true,
+      "note": ""
+    },
+    {
+      "check": "sensitivity p (two-sided)",
+      "recomputed": 0.000249,
+      "stored": 0.000249,
+      "agree": true,
+      "note": ""
+    }
+  ],
+  "n_checks": 47,
+  "n_disagreements": 2
+}

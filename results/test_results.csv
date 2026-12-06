@@ -1,0 +1,6 @@
+test,comparison,statistic,p_one_sided,p_two_sided,effect_size,effect_value,ci95_lower_two_sided,ci95_upper_two_sided,note
+paired t-test,"FTHG - FTAG (GOALS, n=380)",3.6424,0.000154,0.000308,cohens_d_paired,0.1869,0.1398,0.4655,"PRIMARY; assumes approx. normal diffs (n=380, CLT-robust); independence limited by team clustering (plan.md)"
+wilcoxon signed-rank,"FTHG - FTAG (GOALS, n=380)",24051.0,7.2e-05,0.000145,cohens_d_paired,0.1869,0.1398,0.4655,companion robustness check; 104 zero-difference(s) dropped
+paired t-test,"HST - AST (SHOTS ON TARGET, n=380)",3.7376,0.000107,0.000214,cohens_d_paired,0.1917,0.3004,0.9628,"PRIMARY; assumes approx. normal diffs (n=380, CLT-robust); independence limited by team clustering (plan.md)"
+wilcoxon signed-rank,"HST - AST (SHOTS ON TARGET, n=380)",35183.0,8.3e-05,0.000167,cohens_d_paired,0.1917,0.3004,0.9628,companion robustness check; 43 zero-difference(s) dropped
+exact binomial,"home wins among decided matches (k=162, n=276)",162.0,0.00229,0.004581,prop_home_wins,0.587,0.5264,0.6456,"SECONDARY check; one-sided H0: P(home win)=0.5; ci95 columns are two-sided exact (Clopper-Pearson); one-sided 95% CI = [0.5359, 1.0000] (lower bound only)"

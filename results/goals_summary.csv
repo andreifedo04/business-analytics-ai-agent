@@ -1,0 +1,6 @@
+metric,value
+mean_home_goals_FTHG,1.5263
+mean_away_goals_FTAG,1.2237
+mean_diff_home_minus_away,0.3026
+ci95_lower_diff,0.1398
+ci95_upper_diff,0.4655

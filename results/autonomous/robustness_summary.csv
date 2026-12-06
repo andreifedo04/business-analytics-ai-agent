@@ -1,0 +1,7 @@
+check,n,mean_gd,p_ttest_gd,p_wilcoxon_gd,teams_with_home_ppg_gt_away,teams_with_away_ppg_gt_home,n_teams,big6_n,big6_mean_gd,rest_n,rest_mean_gd
+first_half_of_season,190.0,0.3473684210526316,0.004764178647079778,,,,,,,,
+second_half_of_season,190.0,0.2578947368421053,0.02416440796797336,,,,,,,,
+exclude_promoted_teams,272.0,0.2536764705882353,0.010241296909545235,,,,,,,,
+exclude_blowouts_abs_gd_ge_4,372.0,0.30913978494623656,9.53991238583841e-05,6.928433492326074e-05,,,,,,,
+team_level_direction,,,,,15.0,4.0,20.0,,,,
+big_six_vs_rest_mean_gd,,,,,,,,198.0,0.23737373737373738,182.0,0.37362637362637363

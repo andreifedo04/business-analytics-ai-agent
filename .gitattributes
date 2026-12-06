@@ -1,0 +1,4 @@
+# Earlier report drafts stay in the repository for audit, but are excluded
+# from the submission ZIP produced by `git archive`.
+final_report.md export-ignore
+final_report_v2.md export-ignore

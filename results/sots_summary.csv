@@ -1,0 +1,7 @@
+metric,value
+mean_home_sot_HST,4.5026
+mean_away_sot_AST,3.8711
+mean_diff_home_minus_away,0.6316
+ci95_lower_diff,0.3004
+ci95_upper_diff,0.9628
+cohens_d_paired,0.1917

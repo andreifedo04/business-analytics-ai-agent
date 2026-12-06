@@ -1,0 +1,65 @@
+# Independent shell (awk) recount — Premier League 2025/26
+
+**Date:** 16 November 2026  
+**Performed by:** the AI assistant (OpenCode) — not the author.  
+**Input:** `data/raw/premier_league_2025_26.csv` (read-only; nothing written to `data/`)  
+**Purpose:** second implementation of the descriptive statistics, independent of pandas.
+
+Column indices used: FTHG=6, FTAG=7, FTR=8, HST=15, AST=16 (read from the header).
+
+## 1. Outcome counts
+
+```
+$ awk -F, 'NR>1 {c[$8]++} END {printf "H=%d D=%d A=%d total=%d\n", c["H"], c["D"], c["A"], NR-1}' data/raw/premier_league_2025_26.csv
+H=162 D=104 A=114 total=380
+```
+
+Stored in `results/outcome_counts.csv`: H=162, D=104, A=114. **Agrees.**
+
+## 2. Average goals
+
+```
+$ awk -F, 'NR>1 {h+=$6; a+=$7; n++} END {printf "n=%d sum_home=%d sum_away=%d mean_home=%.6f mean_away=%.6f mean_diff=%.6f\n", n, h, a, h/n, a/n, (h-a)/n}' data/raw/premier_league_2025_26.csv
+n=380 sum_home=580 sum_away=465 mean_home=1.526316 mean_away=1.223684 mean_diff=0.302632
+```
+
+Stored in `results/goals_summary.csv`: 1.5263 / 1.2237 / +0.3026. **Agrees.**
+
+## 3. Average shots on target
+
+```
+$ awk -F, 'NR>1 {h+=$15; a+=$16; n++} END {printf "n=%d sum_home_sot=%d sum_away_sot=%d mean_home_sot=%.6f mean_away_sot=%.6f mean_diff=%.6f\n", n, h, a, h/n, a/n, (h-a)/n}' data/raw/premier_league_2025_26.csv
+n=380 sum_home_sot=1711 sum_away_sot=1471 mean_home_sot=4.502632 mean_away_sot=3.871053 mean_diff=0.631579
+```
+
+Stored in `results/sots_summary.csv`: 4.5026 / 3.8711 / +0.6316. **Agrees.**
+
+## 4. FTR consistency with the scoreline
+
+```
+$ awk -F, 'NR>1 {gd=$6-$7; want=(gd>0?"H":(gd<0?"A":"D")); if (want!=$8) {bad++; print "MISMATCH line " NR ": " $4 " " $5 " " $6 "-" $7 " FTR=" $8 " expected=" want} n++} END {printf "checked=%d mismatches=%d\n", n, bad+0}' data/raw/premier_league_2025_26.csv
+checked=380 mismatches=0
+```
+
+All 380 rows have FTR equal to the sign of FTHG-FTAG. **Agrees.** This internal-consistency check had not been run before 16 Nov 2026.
+
+## 5. Row count, stated correctly
+
+```
+$ wc -l data/raw/premier_league_2025_26.csv
+     381 data/raw/premier_league_2025_26.csv
+```
+$ tail -n +2 data/raw/premier_league_2025_26.csv | wc -l
+     380
+```
+
+`wc -l` returns 381 lines = 1 header + 380 data rows. `tail -n +2 | wc -l` returns 380. The original draft described this check as "380 matches via `wc -l`", which is not what the command prints.
+
+## 6. Raw-file integrity
+
+```
+$ md5 -q data/raw/premier_league_2025_26.csv
+e7cf36c12c5d48d02c66516b36b3b417
+```
+
+Equals the MD5 recorded before the autonomous QC step (`e7cf36c12c5d48d02c66516b36b3b417`): the raw file is unchanged.

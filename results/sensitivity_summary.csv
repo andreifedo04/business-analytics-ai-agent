@@ -1,0 +1,10 @@
+metric,all_380_matches,sensitivity_375
+n_matches,380,375
+mean_goal_diff,0.3026,0.296
+ci95_lower_two_sided,0.1398,0.1392
+ci95_upper_two_sided,0.4655,0.4528
+t_statistic,3.6424,3.6989
+p_one_sided_home_gt_away,0.0001538,0.0001245
+p_two_sided,0.0003077,0.000249
+wilcoxon_p_one_sided,7.242e-05,7.146e-05
+cohens_d_paired,0.1869,0.191
