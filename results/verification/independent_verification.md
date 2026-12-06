@@ -25,8 +25,8 @@ and a hand-coded cluster-robust Poisson sandwich estimator.
 | t statistic (goals, one-sample on GD) | `3.6424` | `3.6424` | yes | independent of scipy |
 | two-sided p (goals) | `0.000308` | `0.000308` | yes | t df=379 tail via incomplete beta |
 | one-sided p (goals) | `0.000154` | `0.000154` | yes | half the two-sided p |
-| 95% CI goals (normal approx) | `[0.1398, 0.4655]` | `[0.1398, 0.4655]` | yes | mean +/- 1.96*SE |
-| 95% CI goals (t-based) | `[0.1393, 0.466]` | `[0.1393, 0.466]` | yes | autonomous run's convention |
+| 95% CI goals (two-sided, normal approx) | `[0.1398, 0.4655]` | `[0.1398, 0.4655]` | yes | mean +/- 1.96*SE |
+| 95% CI goals (two-sided, t-based) | `[0.1393, 0.466]` | `[0.1393, 0.466]` | yes | autonomous run's convention |
 | Cohen's d (goals) | `0.1869` | `0.1869` | yes | mean/sd of paired differences |
 | t statistic (SOT) | `3.7376` | `3.7376` | yes |  |
 | two-sided p (SOT) | `0.000214` | `0.000214` | yes |  |
@@ -42,7 +42,7 @@ and a hand-coded cluster-robust Poisson sandwich estimator.
 | home wins among decided | `162` | `162` | yes |  |
 | exact binomial two-sided p | `0.004581` | `0.004581` | yes | sum of pmf over outcomes <= observed |
 | exact binomial one-sided p | `0.00229` | `0.00229` | yes |  |
-| Clopper-Pearson 95% CI | `[0.5264, 0.6456]` | `[0.5264, 0.6456]` | yes | bisection on the exact binomial tail, no scipy |
+| Clopper-Pearson two-sided 95% CI | `[0.5264, 0.6456]` | `[0.5264, 0.6456]` | yes | bisection on the exact binomial tail, no scipy |
 | teams found | `20` | `20` | yes |  |
 | mean home PPG | `1.5526` | `1.5526` | yes |  |
 | mean away PPG | `1.1737` | `1.1737` | yes |  |

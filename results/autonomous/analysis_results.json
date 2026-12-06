@@ -327,7 +327,7 @@
     },
     {
       "name": "ROBUSTNESS R4: count of teams with positive vs negative home-away PPG difference",
-      "call": "per_team_home_away.csv; count(ppe_diff > 0)",
+      "call": "per_team_home_away.csv; count(ppg_diff > 0)",
       "result": {
         "check": "team_level_direction",
         "teams_with_home_ppg_gt_away": 15,

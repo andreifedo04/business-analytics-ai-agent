@@ -13,9 +13,9 @@ labelled as such. Effect sizes: Cohen's d (paired) / proportion difference.
 data/raw/ is never modified (AGENTS.md rule 1). Row counts printed after every
 step (rule 2). Outputs go to results/ with provenance (rule 3). Seed = 42 (rule 5).
 
-NOTE (provenance caveat): scipy is used but is not declared in pyproject.toml;
-it is present in the uv venv as a transitive dependency. Flagged for the
-mistakes log; consider `uv add scipy` for full reproducibility.
+SciPy and NumPy are declared in pyproject.toml and pinned in uv.lock.
+The original omission is preserved in the mistake records. Use the locked
+project environment for reproduction.
 """
 
 from pathlib import Path
@@ -108,8 +108,8 @@ def main() -> None:
                 "mean_home_goals_FTHG",
                 "mean_away_goals_FTAG",
                 "mean_diff_home_minus_away",
-                "ci95_lower_diff",
-                "ci95_upper_diff",
+                "ci95_lower_diff_two_sided",
+                "ci95_upper_diff_two_sided",
             ],
             "value": [mean_home, mean_away, mean_diff, ci_lo, ci_hi],
         }
@@ -138,15 +138,28 @@ def main() -> None:
 
     test_rows: list[dict] = []
 
-    def add_test(test: str, comparison: str, statistic: float, p_one: float,
-                 p_two: float, effect: str, eff_val: float,
-                 ci_lo: float, ci_hi: float, note: str) -> None:
+    def add_test(test: str, comparison: str, statistic_label: str,
+                 statistic_one: float, statistic_two: float,
+                 p_one: float, p_two: float, effect: str | None,
+                 eff_val: float | None, effect_applies_to: str | None,
+                 ci_lo: float | None, ci_hi: float | None,
+                 ci_parameter: str | None, note: str) -> None:
         test_rows.append({
-            "test": test, "comparison": comparison, "statistic": round(statistic, 4),
-            "p_one_sided": round(p_one, 6), "p_two_sided": round(p_two, 6),
-            "effect_size": effect, "effect_value": round(eff_val, 4),
-            "ci95_lower_two_sided": round(ci_lo, 4),
-            "ci95_upper_two_sided": round(ci_hi, 4), "note": note,
+            "test": test, "comparison": comparison,
+            "statistic_label": statistic_label,
+            "statistic_one_sided": (None if statistic_one is None
+                                    else round(statistic_one, 4)),
+            "statistic_two_sided": (None if statistic_two is None
+                                    else round(statistic_two, 4)),
+            "p_one_sided_greater": round(p_one, 6),
+            "p_two_sided": round(p_two, 6),
+            "effect_size": effect,
+            "effect_value": (None if eff_val is None else round(eff_val, 4)),
+            "effect_applies_to": effect_applies_to,
+            "ci95_lower_two_sided": (None if ci_lo is None else round(ci_lo, 4)),
+            "ci95_upper_two_sided": (None if ci_hi is None else round(ci_hi, 4)),
+            "ci95_parameter": ci_parameter,
+            "note": note,
         })
 
     for label, home_col, away_col in (("GOALS", "FTHG", "FTAG"),
@@ -155,30 +168,38 @@ def main() -> None:
         m, lo, hi = diff_stats(d)
         d_eff = cohens_d_paired(d)
 
-        # Primary: paired t-test (one-sided p for home > away; t is direction-free)
+        # Primary: paired t-test (one-sided p for home > away; same signed t for both alternatives)
         t_stat, p_two = stats.ttest_rel(core[home_col], core[away_col])
         p_one = stats.ttest_rel(core[home_col], core[away_col],
                                 alternative="greater").pvalue
         add_test("paired t-test", f"{home_col} - {away_col} ({label}, n={len(d)})",
-                 t_stat, p_one, p_two, "cohens_d_paired", d_eff, lo, hi,
-                 "PRIMARY; assumes approx. normal diffs (n=380, CLT-robust); "
+                 "t", t_stat, t_stat, p_one, p_two, "cohens_d_paired", d_eff,
+                 "paired t-test (mean difference)", lo, hi,
+                 "mean difference (home - away)",
+                 "PRIMARY; large-sample approximation conditional on assumptions; "
                  "independence limited by team clustering (plan.md)")
 
-        # Companion: Wilcoxon signed-rank (zeros dropped per default 'wilcox')
+        # Companion: Wilcoxon signed-rank (zeros dropped; SciPy default correction=False).
+        # T+ is returned for greater; min(T+, T-) is returned for two-sided.
         n_zero = int((d == 0).sum())
         w_res = stats.wilcoxon(d, alternative="greater")
         w_two = stats.wilcoxon(d, alternative="two-sided")
         add_test("wilcoxon signed-rank", f"{home_col} - {away_col} ({label}, n={len(d)})",
-                 w_res.statistic, w_res.pvalue, w_two.pvalue, "cohens_d_paired",
-                 d_eff, lo, hi,
-                 f"companion robustness check; {n_zero} zero-difference(s) dropped")
+                 "T+ (one-sided); min(T+,T-) (two-sided)",
+                 w_res.statistic, w_two.statistic, w_res.pvalue, w_two.pvalue,
+                 None, None, None, None, None, None,
+                 "companion robustness check; "
+                 f"{n_zero} zero-difference(s) dropped; no Wilcoxon effect size "
+                 "or CI is reported — Cohen's d and the mean-difference CI "
+                 "belong to the paired t-test row")
 
         print(f"\n--- {label} (paired differences, n = {len(d)}) ---")
         print(f"mean diff = {m:.4f}, two-sided 95% CI = [{lo:.4f}, {hi:.4f}], "
               f"Cohen's d = {d_eff:.4f}")
         print(f"paired t-test : t = {t_stat:.4f}, p(one-sided, home>away) = {p_one:.4g}, "
               f"p(two-sided) = {p_two:.4g}")
-        print(f"wilcoxon      : W = {w_res.statistic:.1f}, "
+        print(f"wilcoxon      : T+ (one-sided) = {w_res.statistic:.1f}, "
+              f"min(T+,T-) (two-sided) = {w_two.statistic:.1f}, "
               f"p(one-sided, home>away) = {w_res.pvalue:.4g}, "
               f"p(two-sided) = {w_two.pvalue:.4g} ({n_zero} zero diffs dropped)")
 
@@ -197,8 +218,10 @@ def main() -> None:
     ci_prop = binom_two.proportion_ci(confidence_level=0.95)
     ci_prop_one = binom.proportion_ci(confidence_level=0.95)  # one-sided, lower-only
     add_test("exact binomial", f"home wins among decided matches (k={k_home}, "
-            f"n={n_dec})", float(k_home), binom.pvalue, binom_two.pvalue,
-            "prop_home_wins", prop, ci_prop.low, ci_prop.high,
+            f"n={n_dec})", "k (home wins)", float(k_home), float(k_home),
+            binom.pvalue, binom_two.pvalue, "prop_home_wins", prop,
+            "binomial home-win proportion", ci_prop.low, ci_prop.high,
+            "home-win proportion among decided matches",
             "SECONDARY check; one-sided H0: P(home win)=0.5; ci95 columns are "
             "two-sided exact (Clopper-Pearson); one-sided 95% CI = "
             f"[{ci_prop_one.low:.4f}, {ci_prop_one.high:.4f}] (lower bound only)")
@@ -222,8 +245,8 @@ def main() -> None:
     m, lo, hi = diff_stats(dh)
     sots = pd.DataFrame({
         "metric": ["mean_home_sot_HST", "mean_away_sot_AST",
-                   "mean_diff_home_minus_away", "ci95_lower_diff",
-                   "ci95_upper_diff", "cohens_d_paired"],
+                   "mean_diff_home_minus_away", "ci95_lower_diff_two_sided",
+                   "ci95_upper_diff_two_sided", "cohens_d_paired"],
         "value": [core["HST"].mean(), core["AST"].mean(), m, lo, hi,
                   cohens_d_paired(dh)],
     }).round(4)
@@ -256,12 +279,14 @@ def main() -> None:
     boundary = top5["abs_goal_diff"].iloc[-1]
     n_at_boundary = int((core["abs_goal_diff"] == boundary).sum())
     n_exceeding = int((core["abs_goal_diff"] > boundary).sum())
+    n_boundary_slots = 5 - n_exceeding
     print(f"Selection rule: 5 largest |FTHG - FTAG|; ties broken alphabetically "
           f"by (HomeTeam, AwayTeam).")
     print(f"Boundary |diff| = {boundary}: {n_exceeding} match(es) exceed it and "
-          f"{n_at_boundary} match(es) share it — so the 5th slot is "
-          f"{'not contested' if n_at_boundary == 1 else 'contested by ties; '
-          'exclusion of which tied match is arbitrary but reproducible'}.")
+          f"{n_at_boundary} match(es) share it — {n_boundary_slots} of the "
+          f"{n_at_boundary} tied matches fill the remaining {n_boundary_slots} "
+          f"slot(s); which tied matches are selected is arbitrary but "
+          f"reproducible.")
 
     print("\nFive excluded matches (selected because their |goal difference| "
           "is the five largest of 380):")
@@ -269,14 +294,32 @@ def main() -> None:
                  "abs_goal_diff"]].copy()
     excl["score"] = excl["FTHG"].astype(str) + "-" + excl["FTAG"].astype(str)
     excl.insert(0, "rank", range(1, 6))
+    excl["tie_group_size"] = [
+        n_at_boundary if x == boundary else 1 for x in excl["abs_goal_diff"]
+    ]
+    excl["selection_note"] = (
+        f"{n_exceeding} match(es) exceed |GD|={boundary}; "
+        f"{n_at_boundary} tie at |GD|={boundary}; "
+        f"{n_boundary_slots} tied slot(s) filled alphabetically by "
+        "(HomeTeam, AwayTeam)"
+    )
     print(excl[["rank", "HomeTeam", "AwayTeam", "score", "goal_diff",
-                "abs_goal_diff"]].to_string(index=False))
+                "abs_goal_diff", "tie_group_size"]].to_string(index=False))
 
-    # Persist the excluded-match list (provenance; rule 3)
+    # Persist the excluded-match list and the full tie group (provenance; rule 3)
     excl[["rank", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "goal_diff",
-          "abs_goal_diff"]].to_csv(
+          "abs_goal_diff", "tie_group_size", "selection_note"]].to_csv(
         RESULTS_DIR / "sensitivity_excluded_matches.csv", index=False)
     print(f"[write] {RESULTS_DIR / 'sensitivity_excluded_matches.csv'}")
+
+    tied = core[core["abs_goal_diff"] == boundary].copy()
+    tied = tied.sort_values(["HomeTeam", "AwayTeam"])
+    tied["selected_for_exclusion"] = tied.index.isin(top5.index)
+    tied["tie_break_rule"] = "alphabetical by HomeTeam then AwayTeam"
+    tied[["HomeTeam", "AwayTeam", "FTHG", "FTAG", "goal_diff",
+          "abs_goal_diff", "selected_for_exclusion", "tie_break_rule"]].to_csv(
+        RESULTS_DIR / "sensitivity_tie_candidates.csv", index=False)
+    print(f"[write] {RESULTS_DIR / 'sensitivity_tie_candidates.csv'}")
 
     # Row audit: planned exclusion (rule 2)
     sens = core.drop(index=top5.index)

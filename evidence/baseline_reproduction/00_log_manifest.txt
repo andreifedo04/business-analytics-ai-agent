@@ -1,0 +1,23 @@
+Execution logs:
+total 136
+-rw-r--r--@ 1 andreifed  staff  1537 Dec  6 14:23 00_comparison_summary.txt
+-rw-r--r--@ 1 andreifed  staff    16 Dec  6 14:23 00_log_manifest.txt
+-rw-r--r--@ 1 andreifed  staff   896 Dec  6 14:23 00_starting_state.txt
+-rw-r--r--@ 1 andreifed  staff     2 Dec  6 14:21 01_supervised_exit.txt
+-rw-r--r--@ 1 andreifed  staff    63 Dec  6 14:21 01_supervised_stderr.log
+-rw-r--r--@ 1 andreifed  staff  4853 Dec  6 14:21 01_supervised_stdout.log
+-rw-r--r--@ 1 andreifed  staff     2 Dec  6 14:21 02_qc_exit.txt
+-rw-r--r--@ 1 andreifed  staff   491 Dec  6 14:21 02_qc_stderr.log
+-rw-r--r--@ 1 andreifed  staff  1043 Dec  6 14:21 02_qc_stdout.log
+-rw-r--r--@ 1 andreifed  staff     2 Dec  6 14:21 03_autonomous_exit.txt
+-rw-r--r--@ 1 andreifed  staff  1948 Dec  6 14:21 03_autonomous_stderr.log
+-rw-r--r--@ 1 andreifed  staff  6970 Dec  6 14:21 03_autonomous_stdout.log
+-rw-r--r--@ 1 andreifed  staff     2 Dec  6 14:21 04_verification_exit.txt
+-rw-r--r--@ 1 andreifed  staff     0 Dec  6 14:21 04_verification_stderr.log
+-rw-r--r--@ 1 andreifed  staff  4359 Dec  6 14:21 04_verification_stdout.log
+
+Exit codes:
+01_supervised=0
+02_qc=0
+03_autonomous=0
+04_verification=0

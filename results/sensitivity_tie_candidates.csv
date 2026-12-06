@@ -1,0 +1,7 @@
+HomeTeam,AwayTeam,FTHG,FTAG,goal_diff,abs_goal_diff,selected_for_exclusion,tie_break_rule
+Aston Villa,Bournemouth,4,0,4,4,True,alphabetical by HomeTeam then AwayTeam
+Leeds,Arsenal,0,4,-4,4,True,alphabetical by HomeTeam then AwayTeam
+Man City,Burnley,5,1,4,4,True,alphabetical by HomeTeam then AwayTeam
+West Ham,Chelsea,1,5,-4,4,False,alphabetical by HomeTeam then AwayTeam
+West Ham,Wolves,4,0,4,4,False,alphabetical by HomeTeam then AwayTeam
+Wolves,Man City,0,4,-4,4,False,alphabetical by HomeTeam then AwayTeam

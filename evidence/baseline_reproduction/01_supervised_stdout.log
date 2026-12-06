@@ -1,0 +1,101 @@
+[rows] loaded from data/raw (read-only): 380
+[rows] after selecting 7 analysis columns (no rows dropped): 380
+[validate] 7 columns, 380 rows, no missing values, 20 teams, no duplicate fixtures — all checks passed
+[write] data/derived/matches_core.csv
+[write] results/outcome_counts.csv
+
+Outcome shares (n = 380):
+outcome  meaning  count   pct
+      H home win    162 42.63
+      D     draw    104 27.37
+      A away win    114 30.00
+[write] results/goals_summary.csv
+
+Goal averages (n = 380; CI is two-sided, mean +/- 1.96*SE):
+                   metric  value
+     mean_home_goals_FTHG 1.5263
+     mean_away_goals_FTAG 1.2237
+mean_diff_home_minus_away 0.3026
+          ci95_lower_diff 0.1398
+          ci95_upper_diff 0.4655
+
+======================================================================
+Part 2: statistical tests
+======================================================================
+
+--- GOALS (paired differences, n = 380) ---
+mean diff = 0.3026, two-sided 95% CI = [0.1398, 0.4655], Cohen's d = 0.1869
+paired t-test : t = 3.6424, p(one-sided, home>away) = 0.0001538, p(two-sided) = 0.0003077
+wilcoxon      : W = 24051.0, p(one-sided, home>away) = 7.242e-05, p(two-sided) = 0.0001448 (104 zero diffs dropped)
+
+--- SHOTS ON TARGET (paired differences, n = 380) ---
+mean diff = 0.6316, two-sided 95% CI = [0.3004, 0.9628], Cohen's d = 0.1917
+paired t-test : t = 3.7376, p(one-sided, home>away) = 0.0001072, p(two-sided) = 0.0002144
+wilcoxon      : W = 35183.0, p(one-sided, home>away) = 8.331e-05, p(two-sided) = 0.0001666 (43 zero diffs dropped)
+[rows] after excluding draws for binomial test (planned, per plan.md): 276
+
+--- WIN SHARES (decided matches only, n = 276) ---
+home wins = 162 (0.5870), away wins = 114 (0.4130)
+exact binomial: p(one-sided, home>away) = 0.00229, p(two-sided) = 0.004581
+two-sided exact 95% CI for proportion = [0.5264, 0.6456]
+one-sided 95% CI (lower bound only) = [0.5359, 1.0000]
+
+[write] results/test_results.csv
+[write] results/sots_summary.csv
+
+Shots-on-target averages (n = 380; CI two-sided, mean +/- 1.96*SE):
+                   metric  value
+        mean_home_sot_HST 4.5026
+        mean_away_sot_AST 3.8711
+mean_diff_home_minus_away 0.6316
+          ci95_lower_diff 0.3004
+          ci95_upper_diff 0.9628
+          cohens_d_paired 0.1917
+
+[done] Parts 1-2 complete.
+[next] Part 3: sensitivity analysis (planned exclusion of 5 most extreme |goal difference| matches)
+
+======================================================================
+Part 3: sensitivity analysis (goals)
+======================================================================
+Selection rule: 5 largest |FTHG - FTAG|; ties broken alphabetically by (HomeTeam, AwayTeam).
+Boundary |diff| = 4: 2 match(es) exceed it and 6 match(es) share it — so the 5th slot is contested by ties; exclusion of which tied match is arbitrary but reproducible.
+
+Five excluded matches (selected because their |goal difference| is the five largest of 380):
+ rank    HomeTeam      AwayTeam score  goal_diff  abs_goal_diff
+    1     Arsenal         Leeds   5-0          5              5
+    2  Sunderland Nott'm Forest   0-5         -5              5
+    3 Aston Villa   Bournemouth   4-0          4              4
+    4       Leeds       Arsenal   0-4         -4              4
+    5    Man City       Burnley   5-1          4              4
+[write] results/sensitivity_excluded_matches.csv
+[rows] after excluding the 5 largest |goal difference| matches (planned sensitivity check): 375
+
+[write] results/sensitivity_summary.csv
+
+Comparison (all 380 vs sensitivity sample of 375; CIs two-sided; p-values one-sided unless labelled):
+                  metric all_380_matches sensitivity_375
+               n_matches             380             375
+          mean_goal_diff          0.3026           0.296
+    ci95_lower_two_sided          0.1398          0.1392
+    ci95_upper_two_sided          0.4655          0.4528
+             t_statistic          3.6424          3.6989
+p_one_sided_home_gt_away       0.0001538       0.0001245
+             p_two_sided       0.0003077        0.000249
+    wilcoxon_p_one_sided       7.242e-05       7.146e-05
+         cohens_d_paired          0.1869           0.191
+
+Conclusion check: CI excludes 0 in both samples (True) — conclusion about the direction of home advantage is unchanged.
+
+[done] Parts 1-3 complete.
+[next] Part 4: visualisations (four PNG charts per plan.md)
+
+======================================================================
+Part 4: visualisations
+======================================================================
+[write] results/chart1_outcome_counts.png
+[write] results/chart2_means_goals_sot.png
+[write] results/chart3_goal_diff_histogram.png
+[write] results/chart4_sot_boxplots.png
+
+[done] Parts 1-4 complete — descriptives, tests, sensitivity, charts. Final report not yet written.

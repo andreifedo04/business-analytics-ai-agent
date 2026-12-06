@@ -1,0 +1,17 @@
+Stored aggregate comparison only; no raw match data or workbook opened.
+Earlier uploaded baseline archive vs revised files. This is not a new actual-data run.
+results/goals_summary.csv: CI row labels clarified; all numerical values unchanged
+results/outcome_counts.csv: byte-identical
+results/sots_summary.csv: CI row labels clarified; all numerical values unchanged
+results/sensitivity_summary.csv: byte-identical
+results/autonomous/qc_summary.json: byte-identical
+results/verification/independent_verification.json: byte-identical
+results/autonomous/robustness_summary.csv: byte-identical
+results/chart1_outcome_counts.png: byte-identical
+results/chart2_means_goals_sot.png: byte-identical
+results/chart3_goal_diff_histogram.png: byte-identical
+results/chart4_sot_boxplots.png: byte-identical
+Autonomous analysis JSON numeric leaves identical: True
+Original test-results columns: test, comparison, statistic, p_one_sided, p_two_sided, effect_size, effect_value, ci95_lower_two_sided, ci95_upper_two_sided, note
+Revised test-results columns: test, comparison, statistic_label, statistic_one_sided, statistic_two_sided, p_one_sided_greater, p_two_sided, effect_size, effect_value, effect_applies_to, ci95_lower_two_sided, ci95_upper_two_sided, ci95_parameter, note
+Test results: original one-sided statistics and all p-values unchanged; explicit two-sided Wilcoxon rank sums added. Paired t-test and binomial effect sizes and intervals unchanged; duplicated t-test effect/interval fields removed from Wilcoxon rows. Actual-data rerun required.

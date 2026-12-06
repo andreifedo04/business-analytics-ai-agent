@@ -2,3 +2,6 @@
 # from the submission ZIP produced by `git archive`.
 final_report.md export-ignore
 final_report_v2.md export-ignore
+
+# Historical readiness audit (retained for provenance).
+github_readiness_audit.md export-ignore

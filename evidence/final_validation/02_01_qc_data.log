@@ -1,0 +1,18 @@
+[load] rows read from data/raw/: 380 (reason: initial full read)
+[schema] expected core columns missing: none
+[schema] total columns in file: 132
+[dates] unparsable dates: 0 (reason: format %d/%m/%Y)
+[duplicates] rows sharing (date, home team) with another row: 0 (reason: fixture-level duplicate check)
+[teams] distinct teams: 20
+[teams] teams with != 19 home games: none
+[teams] teams with != 19 away games: none
+[missingness] missing values in analysis columns: none
+[span] first match: 2025-08-15, last match: 2026-05-24
+[span] matchweeks present: 380 rows have kickoff times; date range implies a full 380-match season if teams balanced (checked above)
+[save] QC summary -> results/autonomous/qc_summary.json
+[hash] md5 of raw file recorded: e7cf36c12c5d48d02c66516b36b3b417
+[teams] ['Arsenal', 'Aston Villa', 'Bournemouth', 'Brentford', 'Brighton', 'Burnley', 'Chelsea', 'Crystal Palace', 'Everton', 'Fulham', 'Leeds', 'Liverpool', 'Man City', 'Man United', 'Newcastle', "Nott'm Forest", 'Sunderland', 'Tottenham', 'West Ham', 'Wolves']
+
+[stderr]
+/private<isolated-copy>/src/autonomous/01_qc_data.py:52: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["DateParsed"] = pd.to_datetime(df["Date"], format="%d/%m/%Y", errors="coerce")

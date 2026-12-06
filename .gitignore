@@ -38,3 +38,6 @@ htmlcov/
 *.orig
 *~
 Thumbs.db
+
+# Excel temporary lock files
+~$*.xlsx

@@ -1,0 +1,51 @@
+LOCAL REVISION VALIDATION (not the original OpenCode run)
+UTC: 2026-12-06T14:39:20.820406+00:00
+Python: 3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]
+Interpreter: project .venv
+numpy: 2.5.4
+pandas: 3.1.1
+scipy: 1.18.1
+statsmodels: 0.15.0
+matplotlib: 3.11.2
+[OK] original SHA-256 before execution: 3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62
+00_live_checker: exit 0; stdout 6 lines; stderr 0 lines
+[OK] SHA-256 3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62; 380 matches, 132 raw columns, 20 clubs, 19 matches per role; score/result and fixture rules
+[OK] live supervised CSVs: outcomes, means, t-tests, Wilcoxon labels/ranks/p-values, binomial CI, sensitivity selection/results
+[OK] live autonomous QC, primary statistics and independent-verification JSON (selected quantities)
+[OK] negative test rejected altered temporary raw copy: SHA-256 mismatch; stop before analysis
+[OK] negative test rejected altered temporary headline result: goals_summary.csv: mean_diff_home_minus_away: stored 0.4026, recomputed 0.302631578947
+[PASS] selected computational and integrity checks; not external or methodological validation
+01_analysis_home_advantage: exit 0; stdout 102 lines; stderr 1 lines
+02_01_qc_data: exit 0; stdout 14 lines; stderr 2 lines
+03_02_analysis_home_advantage: exit 0; stdout 48 lines; stderr 8 lines
+04_verification_independent: exit 0; stdout 54 lines; stderr 0 lines
+05_regenerated_checker: exit 0; stdout 6 lines; stderr 0 lines
+[OK] SHA-256 3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62; 380 matches, 132 raw columns, 20 clubs, 19 matches per role; score/result and fixture rules
+[OK] live supervised CSVs: outcomes, means, t-tests, Wilcoxon labels/ranks/p-values, binomial CI, sensitivity selection/results
+[OK] live autonomous QC, primary statistics and independent-verification JSON (selected quantities)
+[OK] negative test rejected altered temporary raw copy: SHA-256 mismatch; stop before analysis
+[OK] negative test rejected altered temporary headline result: goals_summary.csv: mean_diff_home_minus_away: stored 0.4026, recomputed 0.302631578947
+[PASS] selected computational and integrity checks; not external or methodological validation
+identical: data/derived/matches_core.csv
+identical: results/outcome_counts.csv
+identical: results/goals_summary.csv
+numeric-equivalent: results/test_results.csv
+identical: results/sots_summary.csv
+identical: results/sensitivity_excluded_matches.csv
+identical: results/sensitivity_tie_candidates.csv
+identical: results/sensitivity_summary.csv
+identical: results/chart1_outcome_counts.png
+identical: results/chart2_means_goals_sot.png
+identical: results/chart3_goal_diff_histogram.png
+identical: results/chart4_sot_boxplots.png
+identical: results/autonomous/qc_summary.json
+numeric-equivalent: results/autonomous/analysis_results.json
+identical: results/autonomous/per_team_home_away.csv
+identical: results/autonomous/performance_variables.csv
+numeric-equivalent: results/autonomous/robustness_summary.csv
+identical: results/verification/independent_verification.json
+DIFFERENT - review: results/verification/independent_verification.md
+Comparison tolerances: abs 1e-12 or rel 1e-9; structural/non-numeric differences require review.
+Output summary: {"DIFFERENT - review": 1, "identical": 15, "numeric-equivalent": 3}
+[OK] raw SHA-256 unchanged in both copies; no results copied back
+[REVIEW REQUIRED] differences were not silently accepted

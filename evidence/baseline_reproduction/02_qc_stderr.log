@@ -1,0 +1,2 @@
+/private/var/folders/fw/2mn2q49n5r1_njmhhk3chj2r0000gn/T/opencode/baseline-repro-20261206-142053/src/autonomous/01_qc_data.py:52: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["DateParsed"] = pd.to_datetime(df["Date"], format="%d/%m/%Y", errors="coerce")

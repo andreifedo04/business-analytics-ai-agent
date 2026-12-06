@@ -1,0 +1,9 @@
+SYNTHETIC SELF-TEST ONLY - no project raw data or workbook accessed
+[OK] valid synthetic round-robin accepted (12 fixtures)
+[OK] negative test rejected altered synthetic raw copy: SHA-256 mismatch; stop before analysis
+[OK] negative test rejected score/result mismatch with valid checksum: row 2: FTR contradicts score
+[OK] negative test rejected duplicate fixture with valid checksum: duplicate ordered fixture
+[OK] correctly rounded synthetic headline accepted
+[OK] negative test rejected corrupted synthetic headline: goals_summary.csv: mean_diff_home_minus_away: stored 1.1833, recomputed 1.08333333333
+[OK] tied signed ranks and zero handling
+[PASS] synthetic self-test; live project checks and OpenCode skill invocation are separate

@@ -1,6 +1,6 @@
-rank,HomeTeam,AwayTeam,FTHG,FTAG,goal_diff,abs_goal_diff
-1,Arsenal,Leeds,5,0,5,5
-2,Sunderland,Nott'm Forest,0,5,-5,5
-3,Aston Villa,Bournemouth,4,0,4,4
-4,Leeds,Arsenal,0,4,-4,4
-5,Man City,Burnley,5,1,4,4
+rank,HomeTeam,AwayTeam,FTHG,FTAG,goal_diff,abs_goal_diff,tie_group_size,selection_note
+1,Arsenal,Leeds,5,0,5,5,1,"2 match(es) exceed |GD|=4; 6 tie at |GD|=4; 3 tied slot(s) filled alphabetically by (HomeTeam, AwayTeam)"
+2,Sunderland,Nott'm Forest,0,5,-5,5,1,"2 match(es) exceed |GD|=4; 6 tie at |GD|=4; 3 tied slot(s) filled alphabetically by (HomeTeam, AwayTeam)"
+3,Aston Villa,Bournemouth,4,0,4,4,6,"2 match(es) exceed |GD|=4; 6 tie at |GD|=4; 3 tied slot(s) filled alphabetically by (HomeTeam, AwayTeam)"
+4,Leeds,Arsenal,0,4,-4,4,6,"2 match(es) exceed |GD|=4; 6 tie at |GD|=4; 3 tied slot(s) filled alphabetically by (HomeTeam, AwayTeam)"
+5,Man City,Burnley,5,1,4,4,6,"2 match(es) exceed |GD|=4; 6 tie at |GD|=4; 3 tied slot(s) filled alphabetically by (HomeTeam, AwayTeam)"

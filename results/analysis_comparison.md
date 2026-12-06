@@ -1,6 +1,6 @@
 # Comparison: Supervised vs Autonomous Home-Advantage Analyses
 
-**Created:** 15 November 2026 · by OpenCode (comparison only; no analysis files modified)
+**Created:** 15 November 2026 · by OpenCode (comparison only). **Annotated:** 6 December 2026 (pre-submission reporting corrections; original baseline retained in commit `5081cc8`).
 
 **Sources (all numbers below trace to these files, per AGENTS.md rule 3):**
 
@@ -47,11 +47,11 @@ negligible (t₀.₉₇₅,₃₇₉ ≈ 1.966 vs 1.96) — endpoints agree to ~
 | Mean home goals (FTHG) | 1.5263 | 1.5263 | ✅ exact |
 | Mean away goals (FTAG) | 1.2237 | 1.2237 | ✅ exact |
 | Mean goal difference (FTHG − FTAG) | +0.3026 | +0.3026 | ✅ exact |
-| 95% CI for mean GD (two-sided) | [0.1398, 0.4655] (±1.96·SE) | [0.1393, 0.4660] (t-based); bootstrap [0.1395, 0.4632] | ✅ agree to ~0.001 |
+| 95% CI for mean GD (two-sided) | [0.1398, 0.4655] (±1.96·SE) | [0.1393, 0.4660] (t-based); bootstrap [0.1395, 0.4632] | Agree closely; normal vs t endpoints differ by ~0.00052, bootstrap differs slightly more |
 | Paired t-test, GD (t) | 3.6424 | 3.6424 | ✅ exact |
 | p (two-sided) | 0.000308 | 0.000308 | ✅ exact |
 | p (one-sided, supervised only) | (0.000154) | — | — |
-| Wilcoxon on GD, p (two-sided) | 0.000145 | 0.000145 | ✅ exact (statistic label differs: W = 24051 vs 14175 — different scipy reporting convention, same test; both drop the 104 zero differences) |
+| Wilcoxon on GD, p (two-sided) | 0.000145 | 0.000145 | Same at reported precision; two-sided W = 14175 in both. The supervised T⁺ = 24051 belongs to `greater`. The earlier explanation as a library reporting convention was incorrect (error 7); the active CSV now records both statistics. Both drop 104 zeros. |
 | Cohen's d (paired, GD) | 0.1869 | not computed | — |
 | Sign test / binomial, decided matches (162/276 = 58.70%), p (two-sided) | 0.004581 | 0.004581 | ✅ exact (supervised one-sided: 0.00229) |
 | 95% CI for home-win proportion | [0.5264, 0.6456] (Clopper–Pearson exact, two-sided) | not computed | — |
@@ -195,18 +195,16 @@ both `n_columns_raw` (132) and `n_columns_incl_derived` (133); see mistake #3 in
 | Plan Step 0 stated **6** analysis columns but listed **7** | Confirmed enumeration error (caught by the user counting the list) | `assert len(KEEP) == 7` added to the script; mistake logged |
 | Proposed chi-square GOF vs equal thirds does not test the research question | Methodological concern (user identified) | Dropped as inferential test; exact binomial on decided matches carries the win-share claim |
 | Binomial 95% CI reported as **[0.5359, 1.0000]** labelled two-sided — actually **one-sided** (inherited from the `alternative="greater"` test object) | Confirmed labelling/CI bug (caught during an external review of the output — not by the author's own recalculation; both variants were then recomputed by OpenCode) | CI now computed from a two-sided `binomtest` object; one-sided interval reported separately, labelled "(lower bound only)"; `test_results.csv` regenerated; conclusion unchanged |
-| `scipy` used but not declared in `pyproject.toml` | Reproducibility caveat (in script header) | Flagged for `uv add scipy`; not yet fixed |
+| `scipy` used but not declared in `pyproject.toml` | Reproducibility caveat (in script header) | `scipy` and `numpy` are now declared and locked; the historical autonomous outputs remain from the Anaconda run. Correction applied 6 Dec 2026 |
 
 ### Autonomous run (from `agent_mistakes.md`)
 
 | Error | Type | Correction |
 |---|---|---|
 | Final integrity check was `assert raw_hash_after == raw_hash_after` — a tautology that would pass even if the raw file had been modified | Confirmed logic bug (self-comparison) | Rewritten to compare against the before-analysis MD5 stored in `qc_summary.json`; re-run passes; raw MD5 verified unchanged |
-| `ppg_diff` referred to as `ppe_diff` in one log string | Cosmetic | Fixed; no numeric impact |
+| `ppg_diff` referred to as `ppe_diff` in one log string | Cosmetic | Historical log said fixed, but a residual string remained in the script and stored JSON; corrected in both on 6 Dec 2026; no numeric impact |
 
-**Not logged anywhere (found in this comparison):** the 132-vs-133 column-count
-discrepancy in `findings.md` (§4). The supervised run's analogous "count what you
-list" lesson (Issue 1) applies here too.
+**~~Not logged anywhere~~ Initially not logged (found in this comparison); later logged as mistake #3** in `results/autonomous/agent_mistakes.md`: the 132-vs-133 column-count discrepancy in `findings.md` (§4). The supervised run's analogous "count what you list" lesson (Issue 1) applies here too.
 
 ## 6. Did the additional autonomous methods genuinely improve the analysis?
 
@@ -214,12 +212,10 @@ list" lesson (Issue 1) applies here too.
 - **Team-level paired tests and cluster-robust SEs.** The supervised run's main
   inferential gap was that 380 matches are not 380 independent observations. The
   autonomous run addresses this three ways, and the effect survives (team-level
-  t = 4.09, p = 0.0006; 15/20 clubs positive). This is a real strengthening, not
+  t = 4.09, p = 0.0006; 15/20 clubs positive, a descriptive count rather than a
+  club-level test). This is a real strengthening, not
   decoration.
-- **Market benchmark.** The only piece of *external* information in either run. It
-  reframes the finding (a normal-sized advantage, p = 0.72 vs market expectation)
-  in a way the supervised analysis could not. Assumptions (odds efficiency, de-vig
-  method) are stated but unverified.
+- **Market benchmark.** The odds columns supply an additional benchmark, not external fixture verification. The approximate binomial comparison (p = 0.72) fails to reject the mean implied home-win rate; it does not establish historical normality or equivalence. The match-specific probabilities differ, and odds calibration, independence and de-vig choices are unverified.
 - **Declared primary endpoint + multiple-testing note.** The supervised run's
   plan.md sidesteps multiplicity structurally; the autonomous run's explicit
   caveat is honest and useful given ~10 tests.
@@ -253,10 +249,10 @@ convergent tests (t, Wilcoxon, binomial).
 ## 7. Results still requiring independent verification
 
 Agreement between the two runs is **not evidence of accuracy**: both analysed the
-same 380-row file, with the same libraries (scipy, statsmodels/pandas), written by
+same 380-row file, with the same statistical library families (different historical versions), written by
 the same agent lineage. Shared errors — e.g. a mis-specified variable, a subtly
 wrong column mapping, or a data problem in the raw file itself — would replicate
-across both. The following remain unverified:
+across both. The following were outstanding in the original comparison; the dated updates below distinguish what was subsequently checked:
 
 1. **The raw dataset itself.** Row count, team count, the 162 home wins (user's
    `awk` checks, `mistakes.md`), and — added 16 Nov 2026 — score–result
@@ -281,7 +277,7 @@ across both. The following remain unverified:
 4. **Market benchmark details** — de-vig by the proportional method is one choice
    among several; recompute with an alternative (e.g. power/logit methods) before
    relying on the p = 0.72 "matches expectations" claim. Also note the binomial
-   test treats 380 matches as independent Bernoulli trials.
+   test treats 380 matches as independent Bernoulli trials with a common probability equal to the mean implied probability. Under independence and heterogeneous probabilities the count is Poisson-binomial, so this is an approximation.
 5. **Team-level Wilcoxon zero handling** — Chelsea's exactly-equal home/away PPG
    is dropped by default, leaving 19 pairs; confirm this is intended and consider
    reporting the zero-method used.
@@ -290,9 +286,7 @@ across both. The following remain unverified:
    games played.
 7. **Bootstrap seed stability** — rerun the percentile bootstrap under other seeds
    to confirm the CI endpoints are stable to Monte-Carlo noise.
-8. **Declared dependencies** — the supervised run flagged undeclared `scipy`; the
-   autonomous run additionally needs `statsmodels`. Check both are in
-   `pyproject.toml` for reproducibility.
+8. **Declared dependencies** — resolved: SciPy, NumPy and statsmodels are now declared and locked. The 6 December baseline reproduction used the lock-matching environment; the original Anaconda run remains historical.
 9. **Yellow-card / refereeing interpretation** — descriptive only; any write-up
    should keep it as a hypothesis, not a finding (no test of fouls-adjusted cards
    was run).
@@ -312,17 +306,16 @@ cluster-robust standard errors — the corrected variant reproduces the stored S
 None of this constitutes independent confirmation of the raw data against an
 external source, which remains open.
 
+**Update (6 December 2026).** The author completed the primary paired t-test in Excel, including both confidence-interval conventions and effect size. The baseline four-script reproduction confirmed 16 byte-identical and two numerically equivalent generated files. See `evidence/verification_summary.md`; external fixture accuracy and live skill behaviour remain unverified.
+
 ---
 
 ## Bottom line
 
-The two runs agree **exactly** on every shared quantity once sidedness is aligned
+The two runs agree on shared core quantities to the reported precision once sidedness is aligned
 (two-sided p: 0.000308 t-test, 0.000145 Wilcoxon, 0.004581 binomial; mean GD
-+0.3026; two-sided CIs overlapping to ~0.001). The autonomous run's distinctive
-contribution is handling team-level dependence and adding an external market
-benchmark; the supervised run's is the plan-driven sensitivity exclusion and
++0.3026; closely overlapping two-sided CIs). The autonomous run's distinctive
+contribution is partially addressing team-level dependence and adding a within-dataset market benchmark; the supervised run's is the plan-driven sensitivity exclusion and
 rigorous sidedness bookkeeping (including a corrected CI bug). Neither run's
-mutual agreement establishes accuracy: the dataset's internal correctness, the
-agent's external football facts, and the shared toolchain all remain single points
-of failure, and the items in §7 that remain open should be verified before any of
+mutual agreement establishes accuracy: the dataset's external correctness, the agent's external football facts, and shared method choices remain limitations, and the items in §7 that remain open should be verified before any of
 this is treated as final.

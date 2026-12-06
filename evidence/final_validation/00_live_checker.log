@@ -1,0 +1,8 @@
+[OK] SHA-256 3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62; 380 matches, 132 raw columns, 20 clubs, 19 matches per role; score/result and fixture rules
+[OK] live supervised CSVs: outcomes, means, t-tests, Wilcoxon labels/ranks/p-values, binomial CI, sensitivity selection/results
+[OK] live autonomous QC, primary statistics and independent-verification JSON (selected quantities)
+[OK] negative test rejected altered temporary raw copy: SHA-256 mismatch; stop before analysis
+[OK] negative test rejected altered temporary headline result: goals_summary.csv: mean_diff_home_minus_away: stored 0.4026, recomputed 0.302631578947
+[PASS] selected computational and integrity checks; not external or methodological validation
+
+[stderr]

@@ -1,5 +1,7 @@
 # Home Advantage in the 2025/26 Premier League — Independent Agent Analysis
 
+**Revision note (6 December 2026):** The original autonomous choices and numerical results are preserved. Interpretive wording below is qualified in the active submission; the historical baseline is available in commit `5081cc8`.
+
 **Research question:** "Is home advantage significant in the 2025/26 Premier League, and how is it reflected in match performance?"
 
 **Agent model:** GLM-5.3-Flash (opencode) — this run was performed autonomously; no
@@ -34,23 +36,21 @@ This analysis was produced without consulting the pre-existing supervised script
 ## 2. Methods chosen and why (script: `02_analysis_home_advantage.py`)
 
 - **Primary endpoint (declared before testing):** match goal difference from the
-  home perspective, `FTHG − FTAG`. Chosen because it is continuous, paired by
-  design (each match yields both counts under identical conditions), and robust
-  to how wins/draws are weighted.
+  home perspective, `FTHG − FTAG`. Chosen as a numerical discrete goal difference, paired by
+  design (each match yields both counts), and not dependent on the choice of point weights for wins/draws. The original rationale described it as continuous; goals are discrete.
 - **Tests:** two-sided throughout, α = 0.05.
   - Match-level one-sample t-test **and** one-sample Wilcoxon on GD (the Wilcoxon
     guards against blowout-driven means). Bootstrap 95% CI (10,000 resamples,
     seed 202526) as a non-parametric complement.
   - Team-level paired tests (n = 20 clubs: home PPG vs own away PPG) — these
-    directly address the dependence problem, since matches share teams.
+    change the unit of analysis but do not eliminate dependence because clubs share fixtures.
   - Paired Wilcoxon on goals within matches; Poisson GLM on long-format goals
     (760 rows = 2 per match) with the home indicator, using **cluster-robust SEs
     by team**; overdispersion diagnostic (Pearson χ²/df) plus a negative-binomial
     robustness fit.
   - Sign test for win probability among decisive matches; binomial comparison of
     the observed home-win share against the **de-vigged market-implied
-    probability** (proportional method on AvgH/AvgD/AvgA) as an external
-    benchmark.
+    probability** (proportional method on AvgH/AvgD/AvgA) as a within-dataset market benchmark using an approximate common-probability binomial test.
   - Paired Wilcoxon + bootstrap CIs for six performance variables (secondary).
 - **Assumptions flagged:** matches are approximately independent observations
   (mitigated by team-level paired tests and team-clustered SEs); Poisson mean =
@@ -61,7 +61,7 @@ This analysis was produced without consulting the pre-existing supervised script
 
 ## 3. Results
 
-### 3.1 Headline: is home advantage significant? — **Yes.**
+### 3.1 Headline: positive home association under the reported assumptions
 
 All values from `analysis_results.json` (statlog) unless noted:
 
@@ -87,9 +87,7 @@ match to the home side.**
 De-vigged average implied probabilities: home 43.7%, draw 24.5%, away 31.8%
 (`analysis_results.json`). Observed: 42.6% / 27.4% / 30.0%. Binomial test of the
 home-win share vs the implied 43.7%: **p = 0.72** — the observed home advantage
-was statistically indistinguishable from what the betting market expected.
-Interpretation: 2025/26 looks like a *normal-sized* home advantage, not an
-anomaly.
+does not differ significantly from the mean implied rate under the approximate test. This is not equivalence or evidence about previous seasons. Match-specific implied probabilities vary, so the ordinary binomial test is an approximation to a heterogeneous Bernoulli count; both approaches would require an independence assumption.
 
 ### 3.3 How it is reflected in match performance (`performance_variables.csv`)
 
@@ -103,8 +101,7 @@ anomaly.
 | Red cards | 0.05 | 0.05 | −0.003 | 0.881 (ns) | [−0.03, 0.03] |
 
 Home teams attack more (shots, shots on target, corners) and are **penalised
-less** (~0.4 fewer yellow cards per match). Fouls are essentially symmetric, so
-the card gap is not explained by home teams fouling less. Red cards are too
+less** (~0.4 fewer yellow cards per match). The foul-count difference is not statistically significant; no fouls-adjusted model was fitted, so the card gap cannot be attributed to officiating or ruled out as a consequence of foul differences. Red cards are too
 rare to say anything. Timing: half-time GD is already +0.195 (paired Wilcoxon
 p = 0.0007), i.e. roughly **two-thirds of the eventual +0.303 GD is accrued by
 half-time**.
@@ -124,30 +121,24 @@ headline is not driven by blowouts, promoted clubs, or one half of the season.
 At team level (`per_team_home_away.csv`), **15 of 20 clubs** had a better home
 PPG than away PPG, 4 reversed it (Crystal Palace, Everton, Nott'm Forest,
 Tottenham — Tottenham most strongly, −0.58 PPG), and 1 (Chelsea) was exactly
-even. The advantage is therefore broad-based, not a two-club artefact.
+even. This descriptive count suggests the positive home association is not limited to two clubs; it does not establish independent club effects.
 
 ## 4. Interpretation (deliberately non-causal)
 
-The data are **consistent with a substantial, statistically significant home
-advantage in 2025/26**: ~0.3 goals and ~0.38 points per match, home teams
+The data are **consistent with a positive home association in 2025/26 under the reported assumptions**, with a small standardised goal-difference effect in the supervised comparison: ~0.3 goals and ~0.38 points per match, home teams
 winning 42.6% overall and 58.7% of decided matches. It shows up in attacking
-output (more shots, shots on target, corners) and in refereeing outcomes (fewer
-yellows at constant fouls). I am not sure about mechanisms — the dataset cannot
+output (more shots, shots on target, corners) and in card counts (fewer
+yellows; no fouls-adjusted test was performed). I am not sure about mechanisms — the dataset cannot
 separate crowd support, travel, familiarity, or officiating bias, and I make no
-causal claim. I am also not sure whether the ~0.09-goal difference between the
+causal claim. I am also not sure whether the ~0.14-goal difference between the
 Big Six and non-Big-Six splits means anything; no test was run on that split by
 design (it is confounded with team strength).
 
 **Limitations:** no xG (shots are cruder proxies); ~10 secondary tests imply
 moderate multiple-comparison risk, mitigated by declaring GD primary in
 advance; club identity makes matches non-independent (addressed via team-level
-pairing and cluster-robust SEs, but not eliminated); market benchmark assumes
-odds efficiency.
+pairing and club-clustered SEs, but not eliminated, especially for opposing clubs in the same fixture); there are only 20 clusters. The market benchmark assumes odds calibration and uses a common-probability approximation. A single season cannot establish historical persistence.
 
 ## 5. Bottom line
 
-Home advantage in the 2025/26 Premier League was **statistically significant by
-every method applied** (p ≤ 0.005 throughout, including the primary endpoint at
-p = 0.0003), matched the betting market's expectations (p = 0.72), survived all
-robustness checks, and manifested in more attacking activity and fewer cards
-for home teams.
+The primary match-level test gives a positive goal difference (p = 0.0003 under its assumptions). The direction persists across the reported within-season robustness checks, some of which have larger p-values. The approximate market comparison fails to reject the implied home-win rate (p = 0.72). Home teams recorded more attacking activity and fewer yellow cards. These findings are associational, not causal or evidence of cross-season persistence.

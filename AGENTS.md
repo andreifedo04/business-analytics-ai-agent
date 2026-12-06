@@ -8,3 +8,5 @@
 6. No causal claims unless the design supports them. Say "I am not sure" when uncertain.
 7. Explain the statistical methods used and flag assumptions that require verification.
 8. Keep a record of identified mistakes and corrections in `mistakes.md`.
+9. Use the `checking-results` skill for audits and reproduction; load the relevant data ontology and error taxonomy on demand. Test a fixed prior checksum and live result files, not self-comparisons. Never claim a passed check without its actual evidence.
+10. Keep original and pre-submission evidence separate; preserve the raw file and historical error records. Ask before replacing generated outputs or altering evidence. Use only course-authorised models for dataset access.

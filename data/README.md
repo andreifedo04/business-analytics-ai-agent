@@ -190,3 +190,38 @@ Same as Group 5 but collected just before kick-off ("closing" odds; official key
 - **Known quirks:** UTF-8 BOM before `Div`; `dd/mm/yyyy` dates; English yellow-card counting rule; `Max*`/`Avg*` market composition not specified in official key (partially unverified).
 
 *Last verified: 15 November 2026, by read-only inspection of the CSV and the official football-data.co.uk key (`notes.txt`). Source/download and redistribution section added 6 December 2026; it does not change the data description.*
+
+---
+
+## Lightweight data ontology (6 December 2026 revision)
+
+The following describes the entities, roles and relations needed for the original question. It extends the existing column dictionary without changing the source file or the approved plan. The rules describe the intended 2025/26 E0 dataset; the new checks must be run locally against that file.
+
+| Entity | Identity / properties | Relations |
+|---|---|---|
+| Season | Premier League 2025/26, division E0; date range | Contains matches; has 20 participating clubs |
+| Club | Exact recorded `HomeTeam`/`AwayTeam` name within this season | Participates in matches in home and away roles |
+| Match | Ordered pair (`HomeTeam`, `AwayTeam`) within the season; date | Belongs to one season; links two distinct clubs; has one full-time result |
+| Match performance | Integer goals (`FTHG`, `FTAG`) and shots on target (`HST`, `AST`) | Counts are assigned to a role in the match, not a separate club-season observation |
+| Match result | `FTR`: H, D or A | Determined by the sign of home goals minus away goals |
+| Derived difference | Home count minus away count | One paired observation per match; zero is a valid tie, not missing |
+
+### Invariants and their checks
+
+`src/check_submission.py` makes the following rules executable without altering the raw file. Existing November and baseline evidence is in `results/autonomous/qc_summary.json`, `results/verification/` and `evidence/verification_summary.md`. The additional checks are proposed for the revised pipeline and have been tested with synthetic fixtures; the real-data revised rerun is a separate local action.
+
+| Invariant | Check in `load_matches` or `validate` | Relation to original checks |
+|---|---|---|
+| Source bytes remain unchanged | SHA-256 against the independently recorded baseline, before and after the check | Strengthens MD5 comparison; negative test rejects an altered temporary copy |
+| One row per fixture; raw width 132 | `csv.reader`, exact width on every row; unique field names | Avoids the derived-column count mistake |
+| Correct season and division | `Div == E0`; valid date in the documented season range | Adds explicit season-domain check to date parsing |
+| One distinct home and away club per match | Non-empty team names; home differs from away | Adds explicit role check |
+| Complete double round-robin | Exactly 20 clubs, 380 ordered pairs, no duplicate; compare all possible ordered pairs | Strengthens team counts and fixture uniqueness |
+| 19 home and 19 away matches per club | Count each role independently | Same intended rule as original QC |
+| Goals and shots on target are non-negative integers | Parse and check all four count fields | Complements missingness checks on the seven core fields |
+| Result matches scoreline | `FTR` equals H/D/A according to sign of goal difference | Repeats original shell consistency check as an executable rule |
+| Same home/away pairing used in reported results | Recompute differences and compare with live CSV/JSON; require separate Wilcoxon statistics and CI labels | Extends original fixed-constant verification to actual output files |
+
+Missingness and meanings of all other columns remain as defined in the dictionary above. This ontology is deliberately small; it does not assert that referee, bookmaker, or other contextual variables are externally accurate. It cannot detect a systematic real-world score error that is internally consistent. Goal differences are discrete, not inherently independent across fixtures.
+
+**Recorded original SHA-256:** `3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62` (OpenCode baseline and human-verification evidence collection, 6 December 2026; see [verification summary](../evidence/verification_summary.md)).

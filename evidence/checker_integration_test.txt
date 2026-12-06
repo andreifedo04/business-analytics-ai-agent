@@ -1,0 +1,7 @@
+SYNTHETIC PIPELINE TEST ONLY: invented clubs and scores; no project raw dataset accessed
+Supervised script exit: 0
+[OK] live supervised CSVs: outcomes, means, t-tests, Wilcoxon labels/ranks/p-values, binomial CI, sensitivity selection/results
+Raw synthetic checksum unchanged: True
+All four synthetic charts generated: True
+[OK] negative test rejected corrupted Wilcoxon two-sided statistic: goals Wilcoxon two-sided statistic: stored 18778.5, recomputed 18777.5
+[PASS] synthetic supervised integration and comparator tests

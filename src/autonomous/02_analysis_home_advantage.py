@@ -94,7 +94,7 @@ per_team.to_csv(OUT / "per_team_home_away.csv", index=False)
 print(f"[save] per-team table -> {OUT / 'per_team_home_away.csv'} ({len(per_team)} rows, 1 per team)")
 
 # Team-level paired test: each team's home PPG vs its own away PPG (n=20 pairs).
-# This respects team-level dependence: teams are the units, not matches.
+# Teams are the units here, but clubs share fixtures; dependence is not eliminated.
 tt_teams = st.ttest_rel(per_team["home_ppg"], per_team["away_ppg"])
 log_call("Paired t-test: team home PPG vs team away PPG (n=20 teams)",
          "scipy.stats.ttest_rel(home_ppg, away_ppg)",
@@ -189,7 +189,9 @@ log_call("SECONDARY: sign test, P(home win) = 0.5 among decisive matches",
           "p": float(sign.pvalue),
           "home_win_share_decisive": float((decisive["FTR"] == "H").mean())})
 
-# Market benchmark: de-vigged implied probabilities (proportional method) from AvgH/D/A
+# Market benchmark: de-vigged implied probabilities (proportional method) from AvgH/D/A.
+# Using the mean probability in an ordinary binomial test is an approximation
+# to a heterogeneous Bernoulli count; match independence is also assumed.
 implied = np.column_stack([1 / df["AvgH"], 1 / df["AvgD"], 1 / df["AvgA"]])
 implied = implied / implied.sum(axis=1, keepdims=True)
 implied_mean = implied.mean(axis=0)
@@ -286,7 +288,7 @@ robustness.append({"check": "team_level_direction",
                    "teams_with_away_ppg_gt_home": n_neg,
                    "n_teams": len(per_team)})
 log_call("ROBUSTNESS R4: count of teams with positive vs negative home-away PPG difference",
-         "per_team_home_away.csv; count(ppe_diff > 0)", robustness[-1])
+         "per_team_home_away.csv; count(ppg_diff > 0)", robustness[-1])
 
 # R5: Big Six vs rest (descriptive, not causal)
 mask_big6 = df["HomeTeam"].isin(BIG_SIX) | df["AwayTeam"].isin(BIG_SIX)

@@ -1,0 +1,32 @@
+Generated-file comparison (original committed vs regenerated)
+classification: IDENTICAL = cmp and SHA-256 match; NUMERIC = parsed numeric equivalence
+
+IDENTICAL	data/derived/matches_core.csv
+IDENTICAL	results/outcome_counts.csv
+IDENTICAL	results/goals_summary.csv
+IDENTICAL	results/test_results.csv
+IDENTICAL	results/sots_summary.csv
+IDENTICAL	results/sensitivity_excluded_matches.csv
+IDENTICAL	results/sensitivity_summary.csv
+IDENTICAL	results/chart1_outcome_counts.png
+IDENTICAL	results/chart2_means_goals_sot.png
+IDENTICAL	results/chart3_goal_diff_histogram.png
+IDENTICAL	results/chart4_sot_boxplots.png
+IDENTICAL	results/autonomous/qc_summary.json
+DIFF	results/autonomous/analysis_results.json
+IDENTICAL	results/autonomous/per_team_home_away.csv
+IDENTICAL	results/autonomous/performance_variables.csv
+DIFF	results/autonomous/robustness_summary.csv
+IDENTICAL	results/verification/independent_verification.json
+IDENTICAL	results/verification/independent_verification.md
+
+analysis_results.json: 24 numeric leaf differences; 0 structural/string; max abs 8.526512829121202e-13; max rel 5.370067275560363e-10
+robustness_summary.csv: 4 numeric cell differences; max abs 5.204170427930421e-18; max rel 1.5626747153155875e-15
+
+Not regenerated (not written by any script):
+IDENTICAL	results/analysis_comparison.md
+IDENTICAL	results/autonomous/findings.md
+IDENTICAL	results/autonomous/agent_mistakes.md
+IDENTICAL	results/autonomous/run_02_console.log
+IDENTICAL	results/verification/awk_checks.txt
+IDENTICAL	results/verification/run_console.log
